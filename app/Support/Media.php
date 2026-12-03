@@ -7,7 +7,11 @@ use Illuminate\Support\Facades\Storage;
 
 class Media
 {
-    /** Absolute URL for a stored file, so the React app can use it cross-origin. */
+    /**
+     * Absolute URL for a stored file. Built from the address the visitor is actually using
+     * (127.0.0.1, localhost, the staging or live domain) rather than APP_URL, so images load
+     * whichever host the site is opened on.
+     */
     public static function url(?string $path): ?string
     {
         if (blank($path)) {
@@ -18,7 +22,7 @@ class Media
             return $path;
         }
 
-        return url(Storage::disk('public')->url($path));
+        return url('storage/'.ltrim($path, '/'));
     }
 
     /** Stores an upload and removes the file it replaces. */
