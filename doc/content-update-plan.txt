@@ -394,3 +394,16 @@ Schema      : migration 2026_11_25_000100_add_company_profile_fields.
 - Contact card: stock call-centre photo replaced with an AURCO site team photo.
 - Fax number removed everywhere (footer, CRM field, data).
 - LinkedIn and Facebook links updated to the client's pages.
+
+13. HOME PAGE — LAST SECTIONS ANIMATION PASS
+-------------------------------------------
+- Call-to-action banner (also closes About, Services, Projects and QHSE): stock cut-out model
+  replaced by a full-width AURCO site photo; the banner opens from a rounded card to full width
+  on scroll, the headline reveals word by word, phone link added, business-line ticker at the
+  bottom. CRM field renamed to "Background photo".
+- Testimonials: the card grows into place on scroll, each quote reveals word by word, stars pop,
+  author slides in, large "01 / 03" counter.
+- FAQ: the four photos wipe in from different sides, badge spins in, questions cascade in,
+  answers drift up when opened.
+- Newsroom: cards rise in turn with a photo wipe; hover lift, zoom and red underline.
+- Contact: photo card wipes up, icons pop, form fields cascade in.

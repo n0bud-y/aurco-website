@@ -36,3 +36,6 @@ html.has-cursor, html.has-cursor a, html.has-cursor button, html.has-cursor inpu
 @media (prefers-reduced-motion: reduce) {
   .preloader, .page-curtain, .cursor, .scroll-progress { display: none !important; }
 }
+
+/* Word masks: a little vertical room so descenders (g, y, p) and Arabic marks are not clipped */
+.split-word-mask { padding-block: .14em; margin-block: -.14em; }

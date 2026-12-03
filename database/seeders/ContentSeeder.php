@@ -191,7 +191,7 @@ class ContentSeeder extends Seeder
                 'title' => 'Let’s build something great together!',
                 'text' => 'From early works to facility management, partner with AURCO for safe, reliable delivery anywhere in the Kingdom.',
                 'cta_label' => 'Request a Quote',
-                'image' => $this->img('cta-engineer.webp'),
+                'image' => $this->profile('gallery-hd-03'),
             ],
             'testimonials_section' => [
                 'eyebrow' => 'Client recognition',

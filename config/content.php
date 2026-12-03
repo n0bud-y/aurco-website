@@ -125,7 +125,7 @@ return [
                 'title' => ['label' => 'Heading', 'type' => 'textarea'],
                 'text' => ['label' => 'Paragraph', 'type' => 'textarea'],
                 'cta_label' => ['label' => 'Button label', 'type' => 'text'],
-                'image' => ['label' => 'Cut-out photo', 'type' => 'image'],
+                'image' => ['label' => 'Background photo', 'type' => 'image', 'help' => 'Full-width site photo behind the banner (shown under a dark tint).'],
             ],
         ],
 

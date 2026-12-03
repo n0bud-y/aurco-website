@@ -71,8 +71,6 @@
 /* Decorative art mirrors to the other side */
 [dir='rtl'] .services__deco, [dir='rtl'] .faq__deco { right: auto; left: 0; }
 [dir='rtl'] .projects__deco { left: auto; right: 0; }
-[dir='rtl'] .cta__art { left: auto; right: calc(50% + 134px); transform: scaleX(-1); }
-@media (max-width: 1199px) { [dir='rtl'] .cta__art { right: auto; left: -140px; } }
 
 /* Mobile table cards: label before value */
 @media (max-width: 767px) {
