@@ -37,8 +37,8 @@
 .band__figures { display: flex; flex-wrap: wrap; gap: 20px; }
 .band__figure {
   display: grid; gap: 10px; min-width: 190px; padding: 22px 26px 24px; border-radius: 22px;
-  background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .16);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  background: rgba(11, 18, 32, .5); border: 1px solid rgba(255, 255, 255, .16);
+  /* no backdrop blur: the photo behind moves with scroll, so a blur would be recomputed every frame */
 }
 .band__value { font: 800 clamp(34px, 3vw, 48px)/1 var(--font-head); color: #fff; }
 .band__label { font: 600 13px/1.35 var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: rgba(255, 255, 255, .72); }

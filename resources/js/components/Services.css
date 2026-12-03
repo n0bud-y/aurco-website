@@ -22,7 +22,7 @@
 .panel__num {
   position: absolute; top: 26px; inset-inline-start: 28px;
   font: 700 18px/1 var(--font-head); color: #fff; letter-spacing: .04em;
-  padding: 10px 14px; border-radius: 999px; background: rgba(255, 255, 255, .14); backdrop-filter: blur(6px);
+  padding: 10px 14px; border-radius: 999px; background: rgba(11, 18, 32, .42); border: 1px solid rgba(255, 255, 255, .18);
 }
 .panel.is-open .panel__num { background: var(--c-red); }
 
@@ -39,7 +39,7 @@
 .panel__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .panel__chips li {
   padding: 8px 14px; border-radius: 999px; font-size: 13.5px; line-height: 1.2;
-  background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .22); backdrop-filter: blur(6px);
+  background: rgba(11, 18, 32, .42); border: 1px solid rgba(255, 255, 255, .22);
 }
 .panel__cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; font: 700 16px/1 var(--font-head); color: #ffb4b8; }
 .panel__cta svg { width: 20px; height: 20px; }

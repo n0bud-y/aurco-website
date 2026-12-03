@@ -32,7 +32,7 @@
 .presence__label > span {
   position: absolute; left: 0; bottom: 14px; translate: -50% var(--dy, 0px); white-space: nowrap;
   padding: 5px 10px; border-radius: 8px; background: rgba(11, 18, 32, .78); border: 1px solid rgba(255, 255, 255, .18);
-  font: 600 12.5px/1.2 var(--font-body); color: #fff; backdrop-filter: blur(4px);
+  font: 600 12.5px/1.2 var(--font-body); color: #fff;
   transition: background-color .25s, scale .25s;
 }
 .presence__label.is-hq > span { background: var(--c-red); border-color: transparent; font-size: 13.5px; }
@@ -63,7 +63,7 @@
 .presence__card-slot { margin-top: 26px; min-height: 0; }
 .presence__card {
   position: relative; padding: 22px 24px 22px; border-radius: 22px;
-  background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14); backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14);
   animation: presenceCard .5s cubic-bezier(.2, .7, .2, 1);
 }
 @keyframes presenceCard { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }

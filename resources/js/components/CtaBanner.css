@@ -43,7 +43,7 @@
 /* Business-line ticker along the bottom edge */
 .cta__ticker {
   position: absolute; inset-inline: 0; bottom: 0; overflow: hidden; direction: ltr;
-  border-top: 1px solid rgba(255, 255, 255, .14); background: rgba(10, 10, 12, .45); backdrop-filter: blur(6px);
+  border-top: 1px solid rgba(255, 255, 255, .14); background: rgba(10, 10, 12, .62);
 }
 .cta__ticker-track { display: flex; width: max-content; animation: ctaTicker 38s linear infinite; }
 .cta__ticker-group { display: flex; }

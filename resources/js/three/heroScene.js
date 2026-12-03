@@ -14,7 +14,8 @@ const DARK = 0x46546b
 
 export function mountHeroScene(container, { rtl = false, reduced = false, compact = false } = {}) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' })
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, compact ? 1.5 : 1.75))
+  // Capped at 1.25x: visually the same on laptop screens, far fewer pixels for integrated GPUs.
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25))
   renderer.outputColorSpace = THREE.SRGBColorSpace
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   renderer.toneMappingExposure = 1.05

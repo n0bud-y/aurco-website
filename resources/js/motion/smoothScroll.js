@@ -10,7 +10,7 @@ let lenis = null
 /** Momentum scrolling, driven by the GSAP ticker so ScrollTrigger stays in sync. */
 export function initSmoothScroll() {
   if (lenis || prefersReducedMotion()) return lenis
-  lenis = new Lenis({ duration: 1.05, lerp: 0.09, smoothWheel: true, touchMultiplier: 1.6 })
+  lenis = new Lenis({ lerp: 0.11, smoothWheel: true, touchMultiplier: 1.6 })
   lenis.on('scroll', ScrollTrigger.update)
   gsap.ticker.add((time) => lenis?.raf(time * 1000))
   gsap.ticker.lagSmoothing(0)
