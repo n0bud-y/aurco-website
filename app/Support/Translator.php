@@ -14,9 +14,9 @@ class Translator
 
     /** Keys whose values are links, ids or markers, never visible copy. */
     private const SKIP_KEYS = [
-        'image', 'src', 'avatar', 'logo', 'href', 'to', 'phoneHref', 'supportPhoneHref', 'email',
+        'image', 'src', 'video', 'avatar', 'logo', 'href', 'to', 'phoneHref', 'supportPhoneHref', 'email',
         'whatsapp', 'mapQuery', 'id', 'key', 'network', 'visionImage', 'agentImage', 'icon', 'type',
-        'phone', 'supportPhone', 'fax', 'count', 'number', 'manhours', 'fai', 'mtc', 'lti',
+        'phone', 'supportPhone', 'count', 'number', 'manhours', 'fai', 'mtc', 'lti',
         'nearMiss', 'environmental', 'fatalities', 'csrImage', 'governmentImage', 'names',
     ];
 

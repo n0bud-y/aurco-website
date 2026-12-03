@@ -48,7 +48,6 @@ export default function Footer() {
           <h2 className="footer__title">{t("Contact Us")}</h2>
           <ul className="footer__contact">
             <li><PhoneRing /><a href={company.phoneHref}>{company.phone}</a></li>
-            {company.fax && <li><PhoneRing /><span>{t('Fax: {fax}', { fax: '' })}<bdi dir="ltr">{company.fax}</bdi></span></li>}
             <li><MailAt /><a href={`mailto:${company.email}`}>{company.email}</a></li>
             <li><MapPin /><address>{company.address}</address></li>
           </ul>

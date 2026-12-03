@@ -59,7 +59,6 @@ class SiteContent
             'company' => [
                 'name' => $company['name'] ?? 'AURCO Contracting',
                 'tagline' => $company['tagline'] ?? null,
-                'fax' => $company['fax'] ?? null,
                 'phone' => $company['phone'] ?? null,
                 'phoneHref' => $company['phone_href'] ?? null,
                 'email' => $company['email'] ?? null,
@@ -74,6 +73,7 @@ class SiteContent
                 'title' => $hero['title'] ?? null,
                 'text' => $hero['text'] ?? null,
                 'image' => Media::url($hero['image'] ?? null),
+                'video' => filled($hero['video'] ?? null) ? $hero['video'] : null,
             ],
 
             'about' => [
@@ -230,6 +230,13 @@ class SiteContent
                 ])->values(),
             ],
 
+            // Full-width photo bands on the inner pages
+            'bands' => [
+                'about' => Media::url($pages['band_about_image'] ?? null),
+                'services' => Media::url($pages['band_services_image'] ?? null),
+                'projects' => Media::url($pages['band_projects_image'] ?? null),
+            ],
+
             'galleryPage' => [
                 'hero' => [
                     'title' => $pages['gallery_hero_title'] ?? 'Gallery',
@@ -244,6 +251,7 @@ class SiteContent
                     'caption' => $image->caption,
                     'category' => $image->category,
                 ])->values(),
+                'collections' => static::galleryCollections($gallery, $pages['gallery_collections'] ?? []),
             ],
 
             'contactPage' => [
@@ -487,5 +495,32 @@ class SiteContent
     private static function filters($categories): array
     {
         return collect($categories)->filter()->unique()->sort()->values()->prepend('All')->all();
+    }
+
+    /**
+     * Gallery photos grouped by category, in the order (and with the descriptions) set in the
+     * CRM's "Category | description" lines. Categories missing from those lines follow, A to Z.
+     */
+    private static function galleryCollections($gallery, $lines): array
+    {
+        $notes = collect(is_array($lines) ? $lines : [])->mapWithKeys(function ($line) {
+            [$category, $text] = array_pad(array_map('trim', explode('|', (string) $line, 2)), 2, null);
+
+            return $category !== '' ? [$category => $text] : [];
+        });
+        $groups = $gallery->groupBy('category');
+        $order = $notes->keys()->filter(fn ($category) => $groups->has($category))
+            ->merge($groups->keys()->diff($notes->keys())->sort())
+            ->values();
+
+        return $order->map(fn ($category) => [
+            'id' => Str::slug($category),
+            'title' => $category,
+            'text' => $notes[$category] ?? null,
+            'items' => $groups[$category]->map(fn (GalleryImage $image) => [
+                'src' => $image->image_url,
+                'caption' => $image->caption,
+            ])->values()->all(),
+        ])->values()->all();
     }
 }

@@ -25,14 +25,30 @@ export default function Hero() {
   const cardRef = useRef(null)
   const sceneRef = useRef(null)
   const factsRef = useRef(null)
+  const videoRef = useRef(null)
   const [has3d, setHas3d] = useState(false)
+  const video = hero.video || null
 
   // Three key figures along the bottom of the hero: projects, safe man-hours, equipment.
   const facts = [0, 3, 7].map((i) => stats?.items?.[i]).filter(Boolean)
 
-  // The 3D steel structure, loaded only on the home page and only where WebGL works.
+  // A background video (set in the CRM) replaces the 3D scene. It stays paused on its
+  // poster for visitors who prefer reduced motion, and pauses while scrolled out of view.
   useEffect(() => {
-    if (!supportsWebGL()) return undefined
+    const el = videoRef.current
+    if (!el) return undefined
+    if (prefersReducedMotion()) { el.pause(); return undefined }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) el.play().catch(() => {})
+      else el.pause()
+    })
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [video])
+
+  // The 3D steel structure, loaded only on the home page, only where WebGL works and only without a video.
+  useEffect(() => {
+    if (video || !supportsWebGL()) return undefined
     let cancelled = false
     let api = null
     let trigger = null
@@ -60,7 +76,7 @@ export default function Hero() {
       trigger?.kill()
       api?.dispose()
     }
-  }, [locale])
+  }, [locale, video])
 
   // Figures slide up once the intro loader has finished.
   useEffect(() => {
@@ -76,9 +92,16 @@ export default function Hero() {
 
   return (
     <section className="hero-frame hero" id="home" aria-labelledby="hero-title">
-      <div className={`hero-frame__card hero__card${has3d ? ' has-3d' : ''}`} ref={cardRef}>
-        {hero.image && <img className="hero-frame__bg hero__photo" src={hero.image} alt="" fetchPriority="high" />}
-        <div className="hero__scene" ref={sceneRef} />
+      <div className={`hero-frame__card hero__card${has3d ? ' has-3d' : ''}${video ? ' has-video' : ''}`} ref={cardRef}>
+        {video ? (
+          <video
+            className="hero-frame__bg hero__video" ref={videoRef} src={video} poster={hero.image || undefined}
+            autoPlay muted loop playsInline preload="metadata" aria-hidden="true"
+          />
+        ) : (
+          hero.image && <img className="hero-frame__bg hero__photo" src={hero.image} alt="" fetchPriority="high" />
+        )}
+        {!video && <div className="hero__scene" ref={sceneRef} />}
         <div className="hero__shade" aria-hidden="true" />
         <Header />
         <div className="hero__content">

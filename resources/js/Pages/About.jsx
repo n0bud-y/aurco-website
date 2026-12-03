@@ -5,6 +5,7 @@ import StatsStrip from '../components/StatsStrip'
 import PresenceMap from '../components/PresenceMap'
 import Clients from '../components/Clients'
 import CtaBanner from '../components/CtaBanner'
+import StatementBand from '../components/StatementBand'
 import SectionHeading from '../components/ui/SectionHeading'
 import CountUp from '../components/ui/CountUp'
 import { CheckCircle, EyeIcon, TargetIcon } from '../components/ui/Icons'
@@ -14,7 +15,7 @@ import { useT } from '../lib/i18n'
 
 export default function About() {
   const t = useT()
-  const { aboutPage: page, stats } = useContent()
+  const { aboutPage: page, stats, bands } = useContent()
   const years = stats?.items?.[4]
   const yearsMatch = /^(\d+)(.*)$/.exec(years?.value ?? '')
 
@@ -132,6 +133,8 @@ export default function About() {
           </ol>
         </div>
       </section>
+
+      <StatementBand image={bands?.about} stats={[4, 6, 3]} />
 
       <section className="section section--pink" id="resources" aria-labelledby="resources-title">
         <div className="container">

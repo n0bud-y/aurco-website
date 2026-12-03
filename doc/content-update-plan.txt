@@ -376,3 +376,21 @@ Schema      : migration 2026_11_25_000100_add_company_profile_fields.
 - Camera date stamps and phone watermarks were trimmed off the bottom edge.
 - To check with the client: photo "Sea water treatment area" is captioned generically
   because the live site does not say which project it belongs to.
+
+12. CLIENT FEEDBACK ROUND (premium look, gallery, hero, fax, social links)
+------------------------------------------------------------------------
+- Home hero is now full-bleed (edge to edge, full screen under the top bar, no white frame).
+  Inner page banners match. CRM > Site content > Home hero has a new "Background video (MP4 link)"
+  field: when filled, the video plays full-screen behind the headline (muted, looping, paused for
+  reduced-motion users, poster = background photo). Empty = the 3D steel structure as before.
+- Gallery rebuilt as 7 collections instead of one long wall of photos: collection index cards,
+  a sticky collection bar, then one chapter per collection (number, title, description, photo
+  count, mosaic layout, "Show all", "View as slideshow"). The lightbox shows the collection name
+  and a thumbnail strip. Order and descriptions: CRM > Inner pages > "Gallery — collections".
+- New full-width photo band ("Build · Equip · Operate" moving type + key figures) on About,
+  Services and Projects. Photos editable: CRM > Inner pages > "Photo band — ...".
+- Services capability lists redesigned as editorial rows instead of boxed cards.
+- Project cards: lift, red underline and photo zoom on hover.
+- Contact card: stock call-centre photo replaced with an AURCO site team photo.
+- Fax number removed everywhere (footer, CRM field, data).
+- LinkedIn and Facebook links updated to the client's pages.

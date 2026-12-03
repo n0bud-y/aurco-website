@@ -89,14 +89,15 @@ export default function Contact() {
     <section className="contact section section--pink" id="contact" aria-labelledby="contact-title">
       <img className="deco contact__map" src={worldMap} alt="" aria-hidden="true" data-parallax="0.05" />
       <div className="container contact__grid">
-        <aside className="contact__card" aria-label={t("Contact details")} data-reveal="left">
+        <aside className={`contact__card${contact.agentImage ? ' has-photo' : ''}`} aria-label={t("Contact details")} data-reveal="left">
+          {contact.agentImage && <img className="contact__agent" src={contact.agentImage} alt="" loading="lazy" />}
           <PhoneRing className="contact__icon" />
           <p className="contact__label">{contact.callLabel}</p>
           <a className="contact__value" href={company.phoneHref}>{company.phone}</a>
           <MailAt className="contact__icon contact__icon--mail" />
           <p className="contact__label">{contact.writeLabel}</p>
           <a className="contact__value contact__value--email" href={`mailto:${company.email}`}>{company.email}</a>
-          {contact.agentImage && <img className="contact__agent" src={contact.agentImage} alt="" loading="lazy" />}
+          {company.tagline && <p className="contact__tagline">{company.tagline}</p>}
         </aside>
 
         <div className="contact__panel" data-reveal="right">

@@ -21,8 +21,8 @@ A. Information that differs inside the Company Profile
       "Environmental" box. Please send the intended text, or we will keep it hidden.
 
 B. Links and contact details
-   6. LinkedIn - the profile shows https://www.linkedin.com/aurco, which is not a working
-      company page address. Please send the full LinkedIn company page link.
+   6. LinkedIn - ANSWERED: https://www.linkedin.com/company/attiq-ur-rehman-contracting-company/
+      (Facebook: https://www.facebook.com/AURCO). Both are now on the website. Fax number removed.
    7. Any other social media accounts (Instagram, X, YouTube) you want on the website?
    8. Email - please confirm info@aurcontracting.com is the main address
       (info@aurcocontracting.com also appears on p.68).
@@ -43,5 +43,12 @@ D. Photos
 E. Arabic
   13. We are preparing an Arabic version of the website. Please nominate someone on your side
       to review the Arabic text before it goes live.
+
+F. New items (December 2026 feedback round)
+   - Hero video: please send the video file (MP4, 1920x1080, 20-40 seconds, no sound needed,
+     ideally under 15 MB). We will host it and switch the home page to video.
+   - Facility Management photos: the current ones come from the company profile PDF and look soft
+     when shown large in the gallery. Please send original photos from the FM sites if available.
+   - Instagram / X / YouTube: still open (item 7).
 
 Thank you,

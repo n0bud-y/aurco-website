@@ -22,7 +22,6 @@ export default {
   'Saudi Vision 2030': 'رؤية السعودية 2030',
   'Our Services': 'خدماتنا',
   'Company': 'الشركة',
-  'Fax: {fax}': 'فاكس: {fax}',
   'Copyright {year} {name} All Rights Reserved': 'جميع الحقوق محفوظة © {year} {name}',
 
   // Buttons
@@ -58,6 +57,15 @@ export default {
   'Open larger image': 'عرض الصورة بحجم أكبر',
   'Filter photos by category': 'تصفية الصور حسب الفئة',
   '{count} photos shown': 'عدد الصور المعروضة: {count}',
+  'photos': 'صورة',
+  'collections': 'مجموعات',
+  '{count} photos': '{count} صورة',
+  'Collection {number}': 'المجموعة {number}',
+  'View as slideshow': 'عرض كشرائح',
+  'Show all {count} photos': 'عرض كل الصور ({count})',
+  'Show fewer photos': 'عرض صور أقل',
+  'Jump to a collection': 'الانتقال إلى مجموعة',
+  '{count} capabilities': 'عدد الخدمات: {count}',
 
   // Home
   'Construction, Equipment Rental & Facility Management in Saudi Arabia': 'المقاولات وتأجير المعدات وإدارة المرافق في المملكة العربية السعودية',

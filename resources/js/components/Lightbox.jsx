@@ -3,11 +3,11 @@ import { ArrowRightLong, CloseIcon } from './ui/Icons'
 import './Lightbox.css'
 import { useT } from '../lib/i18n'
 
-// The bundled photos come from the design mockup, so they are capped at a gentle
-// upscale. Raise this once you swap in the full-resolution originals.
+// Small photos are capped at a gentle upscale so they never look soft.
 const MAX_UPSCALE = 1.6
 
-export default function Lightbox({ items, index, onClose, onNavigate }) {
+/** Full-screen photo viewer. With `title` (a gallery collection) it also shows a thumbnail strip. */
+export default function Lightbox({ items, index, onClose, onNavigate, title }) {
   const t = useT()
   const dialogRef = useRef(null)
   const [size, setSize] = useState(null)
@@ -21,6 +21,16 @@ export default function Lightbox({ items, index, onClose, onNavigate }) {
   }, [open])
 
   const item = open ? items[index] : null
+  const strip = Boolean(title) && items.length > 1
+  const stripRef = useRef(null)
+
+  // Keep the current thumbnail centred in the strip.
+  useEffect(() => {
+    const list = stripRef.current
+    const thumb = list?.children[index]
+    if (!list || !thumb) return
+    list.scrollTo({ left: thumb.offsetLeft - (list.clientWidth - thumb.offsetWidth) / 2, behavior: 'smooth' })
+  }, [index, open])
   const go = (step) => onNavigate((index + step + items.length) % items.length)
 
   const handleKeyDown = (event) => {
@@ -31,7 +41,7 @@ export default function Lightbox({ items, index, onClose, onNavigate }) {
 
   return (
     <dialog
-      className="lightbox"
+      className={`lightbox${strip ? ' has-strip' : ''}`}
       ref={dialogRef}
       aria-label={t("Photo viewer")}
       onClose={onClose}
@@ -54,7 +64,7 @@ export default function Lightbox({ items, index, onClose, onNavigate }) {
       {item && (
         <figure
           className="lightbox__figure"
-          style={size ? { width: `min(${Math.round(size.w * MAX_UPSCALE)}px, 88vw, ${(78 * size.w / size.h).toFixed(1)}vh)` } : undefined}
+          style={size ? { width: `min(${Math.round(size.w * MAX_UPSCALE)}px, 88vw, ${((strip ? 66 : 78) * size.w / size.h).toFixed(1)}vh)` } : undefined}
         >
           <div className="lightbox__media">
             <img
@@ -64,10 +74,25 @@ export default function Lightbox({ items, index, onClose, onNavigate }) {
             />
           </div>
           <figcaption>
-            {item.caption}
+            <span className="lightbox__caption">
+              {title && <small>{title}</small>}
+              {item.caption}
+            </span>
             <span>{index + 1} / {items.length}</span>
           </figcaption>
         </figure>
+      )}
+      {open && strip && (
+        <ol className="lightbox__strip" ref={stripRef}>
+          {items.map((thumb, i) => (
+            <li key={thumb.src}>
+              <button type="button" className={i === index ? 'is-current' : undefined} aria-current={i === index ? 'true' : undefined} onClick={() => onNavigate(i)}>
+                <img src={thumb.src} alt="" loading="lazy" decoding="async" />
+                <span className="visually-hidden">{thumb.caption}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
       )}
     </dialog>
   )

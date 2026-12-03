@@ -65,11 +65,11 @@ ul, ol { list-style: none; }
 .section > .container, .section > .container-wide, .section > .section-cta { position: relative; z-index: 1; }
 .deco { position: absolute; z-index: 0; max-width: none; pointer-events: none; user-select: none; }
 
-/* Hero frame shared by the home hero and inner page banners */
-.hero-frame { padding: 40px 40px 0; }
+/* Hero frame shared by the home hero and inner page banners: full-bleed, edge to edge */
+.hero-frame { padding: 0; }
 .hero-frame__card {
   position: relative; isolation: isolate; display: flex; flex-direction: column;
-  border-radius: 40px; overflow: hidden; background: #1b2330; color: #fff;
+  overflow: hidden; background: #1b2330; color: #fff;
 }
 .hero-frame__bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
 
@@ -158,8 +158,6 @@ ul, ol { list-style: none; }
 }
 @media (max-width: 767px) {
   :root { --gutter-wide: 16px; --radius-card: 28px; }
-  .hero-frame { padding: 16px 16px 0; }
-  .hero-frame__card { border-radius: 24px; }
   .filter-bar { gap: 8px; margin-bottom: 32px; }
   .filter-bar__btn { height: 42px; padding: 0 18px; font-size: 14px; }
   body { font-size: 16px; }

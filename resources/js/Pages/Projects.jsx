@@ -7,6 +7,7 @@ import { Head } from '@inertiajs/react'
 import { useContent } from '../content/useContent'
 import PageHero from '../components/PageHero'
 import CtaBanner from '../components/CtaBanner'
+import StatementBand from '../components/StatementBand'
 import SectionHeading from '../components/ui/SectionHeading'
 import FilterBar from '../components/ui/FilterBar'
 import { MapPin } from '../components/ui/Icons'
@@ -120,7 +121,7 @@ function TrackRecord({ sections }) {
 
 export default function Projects() {
   const t = useT()
-  const { projectsPage } = useContent()
+  const { projectsPage, bands } = useContent()
   const allLabel = projectsPage.filters[0] // "All" in the current language
   const [filter, setFilter] = useState(allLabel)
   const gridRef = useRef(null)
@@ -175,6 +176,8 @@ export default function Projects() {
           </ul>
         </div>
       </section>
+
+      <StatementBand image={bands?.projects} stats={[0, 1, 5]} />
 
       {projectsPage.trackRecord?.length > 0 && <TrackRecord sections={projectsPage.trackRecord} />}
 

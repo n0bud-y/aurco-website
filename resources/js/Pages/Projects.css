@@ -37,3 +37,25 @@
 .track__summary { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; margin: -18px 0 26px; }
 .track__stat { font-size: 15px; color: var(--c-text); }
 .track__stat strong { margin-inline-end: 4px; font: 800 26px/1 var(--font-head); color: var(--c-red); font-variant-numeric: tabular-nums; }
+
+/* Card hover: lift, red underline sweep, warmer photo zoom
+   (uses the separate translate property so it never fights the GSAP reveal transform) */
+.project-card { position: relative; transition: translate .6s cubic-bezier(.2, .7, .2, 1), box-shadow .6s ease, border-color .3s; }
+.project-card::after {
+  content: ''; position: absolute; inset-inline: 0; bottom: 0; height: 4px; background: var(--btn-gradient);
+  transform: scaleX(0); transform-origin: left; transition: transform .8s cubic-bezier(.2, .7, .2, 1);
+}
+[dir='rtl'] .project-card::after { transform-origin: right; }
+.project-card:hover { translate: 0 -8px; box-shadow: 0 44px 70px -40px rgba(19, 31, 52, .55); }
+.project-card:hover::after { transform: scaleX(1); }
+.project-card__media::after {
+  content: ''; position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease;
+  background: linear-gradient(180deg, rgba(200, 22, 30, 0) 45%, rgba(200, 22, 30, .38) 100%);
+}
+.project-card__media img { transition: transform 1.1s cubic-bezier(.2, .7, .2, 1); }
+.project-card:hover .project-card__media img { transform: scale(1.09); }
+.project-card:hover .project-card__media::after { opacity: 1; }
+.project-card__title { transition: color .3s; }
+.project-card:hover .project-card__title { color: var(--c-red); }
+@media (hover: none) { .project-card:hover { translate: none; } }
+.project-card__media .image-card__tag { z-index: 1; }

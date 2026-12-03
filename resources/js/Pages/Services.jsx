@@ -2,6 +2,7 @@ import { Head } from '@inertiajs/react'
 import { useContent } from '../content/useContent'
 import PageHero from '../components/PageHero'
 import CtaBanner from '../components/CtaBanner'
+import StatementBand from '../components/StatementBand'
 import FleetChart from '../components/FleetChart'
 import SectionHeading from '../components/ui/SectionHeading'
 import SectionNav from '../components/ui/SectionNav'
@@ -37,12 +38,13 @@ function ServiceBlock({ item, index }) {
       </div>
       {titled.length > 0 && (
         <div className="container">
-          <div className={`service-groups service-groups--${Math.min(titled.length, 3)}`}>
+          <div className="service-groups">
             {titled.map((group, i) => (
-              <div className="info-card service-group" key={group.title} data-reveal="up" data-reveal-delay={(i % 3) * 80}>
+              <div className="service-group" key={group.title} data-reveal="up" data-reveal-delay={(i % 2) * 80}>
                 <div className="service-group__head">
                   <span className="service-group__index">{String(index + 1).padStart(2, '0')}.{i + 1}</span>
-                  <h3 className="info-card__title">{group.title}</h3>
+                  <h3 className="service-group__title">{group.title}</h3>
+                  <span className="service-group__count">{t('{count} capabilities', { count: group.items.length })}</span>
                 </div>
                 <ul className="service-group__chips">{group.items.map((x) => <li key={x}>{x}</li>)}</ul>
               </div>
@@ -56,7 +58,7 @@ function ServiceBlock({ item, index }) {
 
 export default function Services() {
   const t = useT()
-  const { servicesPage: page } = useContent()
+  const { servicesPage: page, bands } = useContent()
   const navItems = [
     ...page.items.map((item) => ({ id: item.id, label: item.title })),
     ...(page.fleet.items.length ? [{ id: 'fleet', label: page.fleet.title }] : []),
@@ -75,6 +77,8 @@ export default function Services() {
       </section>
 
       {page.items.map((item, i) => <ServiceBlock key={item.id} item={item} index={i} />)}
+
+      <StatementBand image={bands?.services} stats={[7, 6, 2]} />
 
       {page.fleet.items.length > 0 && (
         <section className="section fleet" id="fleet" aria-labelledby="fleet-title">
