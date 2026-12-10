@@ -160,7 +160,7 @@ export default function Gallery() {
         title={galleryPage.hero.title}
         text={galleryPage.hero.text}
         crumb={t('Gallery')}
-        image={collections[0]?.items[1]?.src ?? galleryPage.items[0]?.src}
+        image={galleryPage.hero.image}
       >
         <ul className="gallery-hero-stats">
           <li><strong>{total}</strong> {t('photos')}</li>

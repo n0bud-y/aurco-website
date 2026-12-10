@@ -12,13 +12,13 @@ const icons = { phone: PhoneRing, mail: MailAt, map: MapPin }
 
 export default function Contact() {
   const t = useT()
-  const { company, contactPage, projectsPage } = useContent()
+  const { company, contactPage } = useContent()
   const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(contactPage.mapQuery ?? '')}`
 
   return (
     <>
       <Head title={t("Contact Us")} />
-      <PageHero title={contactPage.hero.title} text={contactPage.hero.text} crumb={t("Contact")} image={projectsPage?.items?.[3]?.image} />
+      <PageHero title={contactPage.hero.title} text={contactPage.hero.text} crumb={t("Contact")} image={contactPage.hero.image} />
 
       <section className="contact-info section" aria-label={t("How to reach us")}>
         <div className="container contact-info__grid">

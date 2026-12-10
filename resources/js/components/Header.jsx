@@ -47,7 +47,7 @@ export default function Header() {
   return (
     <header className="site-header">
       <Link className="site-header__logo" href="/">
-        <img src={company.logo || fallbackLogo} alt={company.name} width="225" height="61" />
+        <img src={company.logo || fallbackLogo} alt={company.name} width="225" height="70" />
       </Link>
 
       <nav id="site-nav" className={`site-nav${menuOpen ? ' is-open' : ''}`} aria-label={t("Main")}>

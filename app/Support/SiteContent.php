@@ -73,7 +73,6 @@ class SiteContent
                 'title' => $hero['title'] ?? null,
                 'text' => $hero['text'] ?? null,
                 'image' => Media::url($hero['image'] ?? null),
-                'video' => filled($hero['video'] ?? null) ? $hero['video'] : null,
             ],
 
             'about' => [
@@ -207,10 +206,12 @@ class SiteContent
             'servicesPage' => static::servicesPage($servicesPage),
             'credentialsPage' => static::credentialsPage($credentials),
 
+            'notFoundImage' => Media::url($pages['notfound_hero_image'] ?? null),
             'projectsPage' => [
                 'hero' => [
                     'title' => $pages['projects_hero_title'] ?? 'Our Projects',
                     'text' => $pages['projects_hero_text'] ?? null,
+                    'image' => Media::url($pages['projects_hero_image'] ?? null),
                 ],
                 'eyebrow' => $pages['projects_eyebrow'] ?? null,
                 'title' => $pages['projects_title'] ?? null,
@@ -241,6 +242,7 @@ class SiteContent
                 'hero' => [
                     'title' => $pages['gallery_hero_title'] ?? 'Gallery',
                     'text' => $pages['gallery_hero_text'] ?? null,
+                    'image' => Media::url($pages['gallery_hero_image'] ?? null),
                 ],
                 'eyebrow' => $pages['gallery_eyebrow'] ?? null,
                 'title' => $pages['gallery_title'] ?? null,
@@ -258,6 +260,7 @@ class SiteContent
                 'hero' => [
                     'title' => $pages['contact_hero_title'] ?? 'Contact Us',
                     'text' => $pages['contact_hero_text'] ?? null,
+                    'image' => Media::url($pages['contact_hero_image'] ?? null),
                 ],
                 'cards' => [
                     [
@@ -294,7 +297,7 @@ class SiteContent
         ];
 
         return [
-            'hero' => ['title' => $p['hero_title'] ?? 'About Us', 'text' => $p['hero_text'] ?? null],
+            'hero' => ['title' => $p['hero_title'] ?? 'About Us', 'text' => $p['hero_text'] ?? null, 'image' => Media::url($p['hero_image'] ?? null)],
             'intro' => [
                 'eyebrow' => $p['intro_eyebrow'] ?? null,
                 'title' => $p['intro_title'] ?? null,
@@ -335,7 +338,7 @@ class SiteContent
     private static function servicesPage(array $p): array
     {
         return [
-            'hero' => ['title' => $p['hero_title'] ?? 'Our Services', 'text' => $p['hero_text'] ?? null],
+            'hero' => ['title' => $p['hero_title'] ?? 'Our Services', 'text' => $p['hero_text'] ?? null, 'image' => Media::url($p['hero_image'] ?? null)],
             'eyebrow' => $p['eyebrow'] ?? null,
             'title' => $p['title'] ?? null,
             'text' => $p['text'] ?? null,
@@ -372,7 +375,7 @@ class SiteContent
         ];
 
         return [
-            'hero' => ['title' => $p['hero_title'] ?? 'QHSE & Credentials', 'text' => $p['hero_text'] ?? null],
+            'hero' => ['title' => $p['hero_title'] ?? 'QHSE & Credentials', 'text' => $p['hero_text'] ?? null, 'image' => Media::url($p['hero_image'] ?? null)],
             'hse' => [
                 'title' => $p['hse_title'] ?? null,
                 'text' => $p['hse_text'] ?? null,
@@ -383,7 +386,7 @@ class SiteContent
                 'title' => $p['iso_title'] ?? null,
                 'text' => $p['iso_text'] ?? null,
                 'items' => static::rows($p['iso_items'] ?? [], ['title', 'text']),
-                'images' => array_values(array_filter([Media::url($p['iso_image1'] ?? null), Media::url($p['iso_image2'] ?? null)])),
+                'images' => array_values(array_filter([Media::url($p['iso_image1'] ?? null), Media::url($p['iso_image2'] ?? null), Media::url($p['iso_image3'] ?? null), Media::url($p['iso_image4'] ?? null)])),
             ],
             'quality' => [
                 'text' => $p['qa_text'] ?? null,

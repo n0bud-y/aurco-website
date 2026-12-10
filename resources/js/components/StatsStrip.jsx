@@ -15,7 +15,7 @@ export default function StatsStrip({ dark = true }) {
   // Ticker words: the industries list from the figures, plus every location.
   const industries = (stats.items[2]?.detail ?? '').split(/[,،]\s*/).filter(Boolean)
   const places = (aboutPage?.presence?.locations ?? []).map((l) => l.name)
-  const ticker = [...industries, ...places]
+  const ticker = [...industries, ...places].map((w) => w.charAt(0).toUpperCase() + w.slice(1))
 
   return (
     <section className={`stats section${dark ? ' stats--dark' : ''}`} aria-labelledby="stats-title">

@@ -31,7 +31,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="container footer__grid">
         <div className="footer__brand">
-          <img className="footer__logo" src={company.logo || fallbackLogo} alt={company.name} width="225" height="61" loading="lazy" />
+          <img className="footer__logo" src={company.logo || fallbackLogo} alt={company.name} width="225" height="70" loading="lazy" />
           {company.tagline && <p className="footer__tagline">{company.tagline}</p>}
           <p className="footer__about">{footer.about}</p>
           <img className="footer__vision" src={footer.visionImage || fallbackVision} alt={t("Saudi Vision 2030")} width="185" height="121" loading="lazy" />

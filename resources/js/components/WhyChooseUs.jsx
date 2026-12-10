@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useContent } from '../content/useContent'
@@ -16,10 +16,32 @@ function Stat({ value }) {
   return match ? <CountUp value={Number(match[1].replace(/,/g, ''))} suffix={match[2]} /> : value
 }
 
+/** Average colour of the top and bottom edge of a photo, as CSS variables (falls back to the CSS defaults). */
+function edgeTint(img) {
+  try {
+    const canvas = document.createElement('canvas')
+    canvas.width = 8; canvas.height = 8
+    const ctx = canvas.getContext('2d', { willReadFrequently: true })
+    ctx.drawImage(img, 0, 0, 8, 8)
+    const avg = (row) => {
+      const [r, g, b] = [0, 1, 2].map((c) => {
+        let sum = 0
+        for (let x = 0; x < 8; x++) sum += ctx.getImageData(x, row, 1, 1).data[c]
+        return Math.round(sum / 8)
+      })
+      return `rgb(${r}, ${g}, ${b})`
+    }
+    return { '--tint-top': avg(0), '--tint-bottom': avg(7) }
+  } catch {
+    return undefined
+  }
+}
+
 /** Sticky heading on one side, cards that stack on top of each other on the other. */
 export default function WhyChooseUs() {
   const { whyChooseUs } = useContent()
   const listRef = useRef(null)
+  const [wide, setWide] = useState({})
 
   // Pair each card with the photo that follows it.
   const cards = whyChooseUs.tiles.filter((tile) => tile.type === 'card')
@@ -65,8 +87,18 @@ export default function WhyChooseUs() {
               <li className="stack-card" key={card.title} style={{ '--i': i }}>
                 <article className="stack-card__inner">
                   {image && (
-                    <div className="stack-card__media">
-                      <img src={image.image} alt="" loading="lazy" decoding="async" />
+                    <div className={`stack-card__media${wide[i] ? ' is-wide' : ''}`} style={wide[i]?.tint}>
+                      <img
+                        src={image.image} alt="" loading="lazy" decoding="async"
+                        onLoad={(e) => {
+                          // A landscape photo is shown whole instead of being cropped to the tall frame,
+                          // on a tint taken from its own top and bottom edges so it blends in.
+                          const img = e.currentTarget
+                          const { naturalWidth: w, naturalHeight: h } = img
+                          const isWide = w > h
+                          setWide((prev) => (!!prev[i] === isWide ? prev : { ...prev, [i]: isWide ? { tint: edgeTint(img) } : false }))
+                        }}
+                      />
                       <span className="stack-card__index">{String(i + 1).padStart(2, '0')}</span>
                     </div>
                   )}

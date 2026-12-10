@@ -18,6 +18,15 @@
 }
 .stack-card__media { position: relative; min-height: 100%; }
 .stack-card__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Landscape photo: shown whole (not cropped) on a sky-to-ground tint, edges faded into it */
+.stack-card__media.is-wide { background: linear-gradient(180deg, var(--tint-top, #cfd8e0) 0%, var(--tint-bottom, #e7e7e4) 100%); }
+.stack-card__media.is-wide img {
+  top: 50%; bottom: auto; height: auto; max-height: 100%; transform: translateY(-50%); object-fit: contain;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+}
+.stack-card__media.is-wide::after { display: none; }
+.stack-card__media.is-wide .stack-card__index { color: var(--c-red); }
 .stack-card__media::after {
   content: ''; position: absolute; inset: 0;
   background: linear-gradient(200deg, rgba(200, 22, 30, 0) 50%, rgba(200, 22, 30, .45) 100%);

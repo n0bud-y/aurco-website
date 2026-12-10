@@ -52,17 +52,18 @@ function SafetyTable({ stats }) {
 
 export default function Credentials() {
   const t = useT()
-  const { credentialsPage: page, about } = useContent()
+  const { credentialsPage: page } = useContent()
   const [viewer, setViewer] = useState({ items: [], index: -1 })
   const open = (items, index) => setViewer({ items, index })
 
-  const isoImages = page.iso.images.map((src, i) => ({ src, caption: t(i === 0 ? 'ISO 9001:2015 and Achilles sustainability certificate' : 'ISO 14001:2015 and ISO 45001:2018 certificates') }))
+  const isoCaptions = ['ISO 9001:2015 certificate', 'ISO 14001:2015 and ISO 45001:2018 certificates', 'Achilles sustainability certificate', 'Achilles Silver+ accredited supplier']
+  const isoImages = page.iso.images.map((src, i) => ({ src, caption: t(isoCaptions[i] ?? isoCaptions[0]) }))
   const cardImages = page.credentials.filter((c) => c.image).map((c) => ({ src: c.image, caption: c.title }))
 
   return (
     <>
       <Head title={t("QHSE & Credentials")} />
-      <PageHero title={page.hero.title} text={page.hero.text} crumb={t("QHSE & Credentials")} image={about?.image} />
+      <PageHero title={page.hero.title} text={page.hero.text} crumb={t("QHSE & Credentials")} image={page.hero.image} />
       <SectionNav
         label={t("On this page")}
         items={[['hse', 'HSE'], ['certifications', 'Certifications'], ['quality', 'Quality'], ['sustainability', 'Sustainability'], ['registrations', 'Registrations'], ['recognition', 'Recognition']].map(([id, label]) => ({ id, label: t(label) }))}

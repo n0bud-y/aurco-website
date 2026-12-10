@@ -1,22 +1,22 @@
 .hero__card {
-  /* Full screen below the top bar, so a background video fills the whole first view */
+  /* Full screen below the top bar, so the background photo fills the whole first view */
   height: max(680px, calc(100svh - 56px));
   background:
     radial-gradient(120% 90% at 75% 85%, rgba(200, 22, 30, .22) 0%, rgba(200, 22, 30, 0) 55%),
     linear-gradient(160deg, #182640 0%, var(--c-navy) 45%, #0b1220 100%);
 }
-.hero__photo { transition: opacity 1.2s ease; }
-.hero__card.has-3d .hero__photo { opacity: 0; }
-
-.hero__scene { position: absolute; inset: 0; z-index: -1; }
-.hero__scene canvas { display: block; width: 100% !important; height: 100% !important; }
-
-/* Keeps the text readable over the structure */
+/* Darker on the text side and along the bottom figures, so the photo stays readable */
 .hero__shade {
   position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(90deg, rgba(11, 18, 32, .92) 0%, rgba(11, 18, 32, .6) 38%, rgba(11, 18, 32, 0) 62%);
+  background:
+    linear-gradient(0deg, rgba(11, 18, 32, .78) 0%, rgba(11, 18, 32, 0) 34%),
+    linear-gradient(90deg, rgba(11, 18, 32, .86) 0%, rgba(11, 18, 32, .5) 45%, rgba(11, 18, 32, .15) 100%);
 }
-.hero__card:not(.has-3d) .hero__shade { background: linear-gradient(180deg, rgba(8, 12, 20, .35), rgba(8, 12, 20, .7)); }
+[dir='rtl'] .hero__shade {
+  background:
+    linear-gradient(0deg, rgba(11, 18, 32, .78) 0%, rgba(11, 18, 32, 0) 34%),
+    linear-gradient(270deg, rgba(11, 18, 32, .86) 0%, rgba(11, 18, 32, .5) 45%, rgba(11, 18, 32, .15) 100%);
+}
 
 .hero__content {
   flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
@@ -72,18 +72,6 @@
   .hero__fact-label { font-size: 11px; }
 }
 
-/* Background video (set in the CRM): darker on the text side and along the bottom figures */
-.hero__video { pointer-events: none; }
-.hero__card.has-video .hero__shade {
-  background:
-    linear-gradient(0deg, rgba(11, 18, 32, .78) 0%, rgba(11, 18, 32, 0) 34%),
-    linear-gradient(90deg, rgba(11, 18, 32, .86) 0%, rgba(11, 18, 32, .5) 45%, rgba(11, 18, 32, .15) 100%);
-}
-[dir='rtl'] .hero__card.has-video .hero__shade {
-  background:
-    linear-gradient(0deg, rgba(11, 18, 32, .78) 0%, rgba(11, 18, 32, 0) 34%),
-    linear-gradient(270deg, rgba(11, 18, 32, .86) 0%, rgba(11, 18, 32, .5) 45%, rgba(11, 18, 32, .15) 100%);
-}
 @media (max-width: 600px) {
   .hero__card { height: auto; min-height: max(700px, calc(100svh - 44px)); }
 }

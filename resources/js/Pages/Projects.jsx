@@ -155,7 +155,7 @@ export default function Projects() {
   return (
     <>
       <Head title={t("Projects")} />
-      <PageHero title={projectsPage.hero.title} text={projectsPage.hero.text} crumb={t("Projects")} image={projectsPage.items[2]?.image ?? projectsPage.items[0]?.image} />
+      <PageHero title={projectsPage.hero.title} text={projectsPage.hero.text} crumb={t("Projects")} image={projectsPage.hero.image} />
 
       <section className="portfolio section" aria-labelledby="portfolio-title">
         <div className="container">

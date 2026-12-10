@@ -67,7 +67,7 @@ export default function Services() {
   return (
     <>
       <Head title={t("Services")} />
-      <PageHero title={page.hero.title} text={page.hero.text} crumb={t("Services")} image={page.items[0]?.image} />
+      <PageHero title={page.hero.title} text={page.hero.text} crumb={t("Services")} image={page.hero.image} />
       <SectionNav items={navItems} label={t("Jump to a business line")} />
 
       <section className="section services-intro" aria-labelledby="services-intro-title">

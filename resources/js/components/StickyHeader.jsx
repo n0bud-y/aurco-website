@@ -33,7 +33,7 @@ export default function StickyHeader() {
     <div className={`sticky-header${visible ? ' is-visible' : ''}`} inert={!visible}>
       <div className="sticky-header__inner">
         <Link className="sticky-header__logo" href="/">
-          <img src={company.logo || fallbackLogo} alt={company.name} width="170" height="46" />
+          <img src={company.logo || fallbackLogo} alt={company.name} width="170" height="53" />
         </Link>
         <nav aria-label={t("Main (sticky)")}>
           <ul className="site-nav__list">

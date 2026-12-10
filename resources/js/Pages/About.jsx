@@ -22,7 +22,7 @@ export default function About() {
   return (
     <>
       <Head title={t("About Us")} />
-      <PageHero title={page.hero.title} text={page.hero.text} crumb={t("About Us")} image={page.intro.image} />
+      <PageHero title={page.hero.title} text={page.hero.text} crumb={t("About Us")} image={page.hero.image} />
 
       <section className="section" id="who-we-are" aria-labelledby="intro-title">
         <div className="container split split--wide-media">

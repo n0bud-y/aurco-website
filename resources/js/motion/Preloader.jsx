@@ -4,7 +4,7 @@ import { prefersReducedMotion } from './config'
 import { completeIntro, introAlreadySeen, markIntroSeen } from './intro'
 import { startScroll, stopScroll } from './smoothScroll'
 
-const logo = '/storage/seed/logo-aurco.webp'
+const logo = '/storage/seed/logo-aurco.png'
 
 /** First-visit intro: counter, progress line, then the panels lift away. */
 export default function Preloader() {
@@ -54,7 +54,7 @@ export default function Preloader() {
         {Array.from({ length: 5 }, (_, i) => <span className="preloader__panel" key={i} />)}
       </div>
       <div className="preloader__content">
-        <img className="preloader__logo" src={logo} alt="" width="240" height="65" />
+        <img className="preloader__logo" src={logo} alt="" width="240" height="75" />
         <div className="preloader__bar"><span /></div>
         <p className="preloader__count" ref={count}>000</p>
       </div>
